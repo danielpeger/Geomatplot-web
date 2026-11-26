@@ -32,7 +32,8 @@
   "unpkg": "./dist/geomatplot.iife.js",
   "jsdelivr": "./dist/geomatplot.iife.js",
   "files": [
-    "dist"
+    "dist",
+    "docs/architecture.svg"
   ],
   "sideEffects": false,
   "scripts": {

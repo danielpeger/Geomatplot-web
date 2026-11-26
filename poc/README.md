@@ -2,9 +2,7 @@
 
 A small, layered web port of the MATLAB Geomatplot library: a public API, a
 pure TypeScript geometry layer with a dependency graph, and a presentation
-layer with two swappable renderers (native WebGPU and Canvas 2D). It follows
-the decisions in `thesis/main.tex`, section "A proof of concept architektúrális
-döntései".
+layer with two swappable renderers (native WebGPU and Canvas 2D).
 
 ## Commands
 
@@ -17,7 +15,7 @@ npm run build:watch # optional, second terminal: rebuild dist/geomatplot.js on s
 npm test           # headless unit tests (Vitest, Node environment)
 npm run typecheck  # tsc --noEmit (src/, test/)
 npm run build      # type check, ES module + script builds and .d.ts files into dist/
-npm pack --dry-run # list what would be published (dist/, package.json, README, LICENSE)
+npm pack --dry-run # list what would be published (dist/, docs/architecture.svg, package.json, README, LICENSE)
 ```
 
 ## Demos
@@ -31,7 +29,7 @@ segments and circles. To switch renderer, swap the commented
 
 - `demo/demo.html`: the ES module demo, served by `npm run dev`. It imports the
   built package by name, `import { Geomatplot, WebGPURenderer, Canvas2DRenderer }
-  from 'geomatplot'`, like a project that installed it from npm. Nothing is
+from 'geomatplot'`, like a project that installed it from npm. Nothing is
   loaded from `src/`.
 - `demo/demo-iife.html`: the script-tag demo, a single file for `file://` (see
   below).
@@ -51,7 +49,7 @@ Geomatplot.use(WebGPURenderer); // one line per page; or Canvas2DRenderer
 
 const g = new Geomatplot(canvas);
 const A = g.Point([0, 0]);
-const B = g.Point([3, 1], { color: 'red' });
+const B = g.Point([3, 1], { color: "red" });
 const s = g.Segment(A, B);
 const M = g.Midpoint(A, B);
 const c = g.Circle(A, B, { width: 2 }); // centre + boundary point
@@ -98,7 +96,7 @@ Script tag from a CDN (pin a version in real pages):
 <!-- or: https://unpkg.com/geomatplot@0.1.0 -->
 <script>
   Geomatplot.use(Geomatplot.WebGPURenderer);
-  const g = new Geomatplot(document.getElementById('c'));
+  const g = new Geomatplot(document.getElementById("c"));
 </script>
 ```
 
@@ -113,7 +111,7 @@ npm install geomatplot
 ```
 
 ```js
-import { Geomatplot, WebGPURenderer } from 'geomatplot';
+import { Geomatplot, WebGPURenderer } from "geomatplot";
 Geomatplot.use(WebGPURenderer);
 ```
 
@@ -123,24 +121,26 @@ URL above), put it where your page can reach it and load it with a plain
 
 ## Where each layer lives
 
-| Layer | Path |
-| --- | --- |
-| Public API (`Geomatplot`, `Point`, `Segment`, `Midpoint`, `Circle`, style) | `src/api/` |
-| Geometry layer: objects, dependency graph, read-only shapes, `drag` | `src/geometry/` |
-| Presentation: per-plot wiring | `src/presentation/plotPresentation.ts` |
-| Interaction handler and CPU hit test | `src/presentation/interaction/` |
-| View (visible region, pixel/plot transform) | `src/presentation/view/` |
-| Interaction state (hovered, dragged) | `src/presentation/state/` |
-| Frame scheduler (`requestAnimationFrame`, coalesced) | `src/presentation/scheduler/` |
-| Draw list (types, style record, builder) | `src/presentation/drawlist/` |
-| Renderer contract | `src/renderers/renderer.ts` |
-| WebGPU renderer | `src/renderers/webgpu/` |
-| Canvas 2D renderer | `src/renderers/canvas2d/` |
-| Library entries (ES module, script build) | `src/index.ts`, `src/browser.ts` |
-| ES module demo page (imports `'geomatplot'`) | `demo/demo.html` |
-| Script-tag demo page | `demo/demo-iife.html` |
-| Declaration build config | `tsconfig.build.json` |
-| Tests | `test/` |
+![Proof of concept layers. Solid arrows are interaction, dashed arrows are redraw, and dotted arrows are creation. The draw list merges four sources.](docs/architecture.svg)
+
+| Layer                                                                      | Path                                   |
+| -------------------------------------------------------------------------- | -------------------------------------- |
+| Public API (`Geomatplot`, `Point`, `Segment`, `Midpoint`, `Circle`, style) | `src/api/`                             |
+| Geometry layer: objects, dependency graph, read-only shapes, `drag`        | `src/geometry/`                        |
+| Presentation: per-plot wiring                                              | `src/presentation/plotPresentation.ts` |
+| Interaction handler and CPU hit test                                       | `src/presentation/interaction/`        |
+| View (visible region, pixel/plot transform)                                | `src/presentation/view/`               |
+| Interaction state (hovered, dragged)                                       | `src/presentation/state/`              |
+| Frame scheduler (`requestAnimationFrame`, coalesced)                       | `src/presentation/scheduler/`          |
+| Draw list (types, style record, builder)                                   | `src/presentation/drawlist/`           |
+| Renderer contract                                                          | `src/renderers/renderer.ts`            |
+| WebGPU renderer                                                            | `src/renderers/webgpu/`                |
+| Canvas 2D renderer                                                         | `src/renderers/canvas2d/`              |
+| Library entries (ES module, script build)                                  | `src/index.ts`, `src/browser.ts`       |
+| ES module demo page (imports `'geomatplot'`)                               | `demo/demo.html`                       |
+| Script-tag demo page                                                       | `demo/demo-iife.html`                  |
+| Declaration build config                                                   | `tsconfig.build.json`                  |
+| Tests                                                                      | `test/`                                |
 
 The geometry layer imports nothing from the DOM or the GPU. The presentation
 layer sees only `GeometryReader` (`src/geometry/shapes.ts`): the read-only

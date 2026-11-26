@@ -1,0 +1,81 @@
+% English README rendering of thesis/figures/architektura.tex.
+% Solid: interaction. Dashed: redraw. Densely dotted: creation.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    elem/.style={draw, fill=white, align=center, inner sep=3pt,
+                 minimum height=8mm, font=\scriptsize},
+    layer/.style={draw, thick},
+    go/.style={-{Stealth[length=2mm]}, thick},
+    back/.style={-{Stealth[length=2mm]}, thick, dashed},
+    make/.style={-{Stealth[length=2mm]}, thick, densely dotted},
+    lab/.style={fill=white, inner sep=1pt, font=\scriptsize, align=center}
+  ]
+
+  \draw[layer] (0,0) rectangle (15.0,-1.45);
+  \node[font=\footnotesize\bfseries] at (7.5,-0.72) {Public API layer};
+
+  \draw[layer] (0,-3.05) rectangle (15.0,-6.45);
+  \node[font=\footnotesize\bfseries, anchor=north] at (7.5,-3.2) {Geometry layer};
+  \node[elem, minimum width=3.5cm] (graf) at (2.55,-4.9) {Dependency graph};
+  \node[elem, minimum width=3.6cm] (elemek) at (9.6,-4.9) {Geometric objects};
+
+  \draw[layer] (0,-8.7) rectangle (15.0,-16.85);
+  \node[font=\footnotesize\bfseries, anchor=north] at (7.5,-8.85) {Presentation layer};
+
+  \node[elem, minimum width=3.5cm] (ik) at (2.55,-10.45) {Interaction handler};
+
+  \node[elem, minimum width=2.4cm] (nezet) at (7.3,-10.45) {View};
+  \node[elem, minimum width=2.35cm, align=center] (allapot) at (8.05,-12.35)
+    {Interaction\\state};
+
+  \node[elem, minimum width=2.5cm] (utem) at (12.5,-10.45) {Scheduler};
+  \node[elem, minimum width=2.9cm, minimum height=2.3cm] (lista) at (12.5,-13.75) {Draw list};
+  \node[elem, minimum width=3.7cm] (rajz) at (12.5,-15.9) {Renderer (swappable)};
+
+  % creation
+  \draw[make] (elemek.north |- 0,-1.45) -- node[lab, right, pos=0.22] {object description} (elemek.north);
+  \draw[make] (15.0,-0.72) -- (15.65,-0.72) -- (15.65,-13.75) -- (lista.east);
+  \node[lab, rotate=-90, anchor=center] at (16.05,-7.2) {object style};
+
+  % interaction
+  \draw[go] (graf) -- node[lab, above] {recompute} (elemek);
+  \draw[go] (-1.35,-10.45) -- node[lab, above] {event} (ik.west);
+  \draw[go] (ik.north) -- node[lab, left, pos=0.4] {drag} (graf.south);
+  \draw[go] (ik.east) -- node[lab, above] {pan / zoom} (nezet.west);
+  % The hover line arches over the visible-region vertical, so they do not cross.
+  \draw[go] (ik.south) -- (2.55,-12.35) -- (5.95,-12.35)
+    arc[start angle=180, end angle=0, radius=0.28] -- (allapot.west);
+  \node[lab, above] at (4.0,-12.35) {hover / drag};
+
+  % redraw. The draw list merges four sources.
+  % Graph bottom -5.3, scheduler top -10.05, midpoint of the gap -7.68.
+  \draw[back] (graf.south east) -- (graf.south east |- 0,-7.68)
+    -- node[lab, above, midway] {change signal} (utem.north |- 0,-7.68)
+    -- (utem.north);
+  % View joins the scheduler on a straight line. Interaction state joins from the right.
+  \draw[back] (nezet.east) -- node[lab, above, pos=0.55] {change signal} (utem.west);
+  \draw[thick, dashed] (allapot.east) -- (allapot.east -| 9.85,0) -- (9.85,-10.45);
+  \draw[back] (utem) -- node[lab, left] {timing} (lista);
+  \draw[back] (elemek.east) -- node[lab, above, midway] {computed shape} (elemek.east -| 14.5,0)
+    -- (14.5,-12.95) -- (lista.east |- 0,-12.95);
+  % Visible region: from the view's lower left, down beside interaction state,
+  % into the draw list's lower-left entry.
+  \draw[back] (nezet.south west) -- (6.15,-11.95);
+  \draw[back] (6.15,-12.52) -- (6.15,-14.55) -- (lista.west |- 0,-14.55);
+  \node[lab, align=center, anchor=east] at (5.95,-13.7) {visible\\region};
+  % Highlight enters just above the visible-region entry.
+  \draw[back] (allapot.south) -- (allapot.south |- 0,-13.85)
+    -- (lista.west |- 0,-13.85);
+  \node[lab, anchor=south] at (9.55,-13.83) {highlight};
+  \draw[back] (lista) -- node[lab, right] {draw list} (rajz);
+
+  \draw[go] (0.15,-17.45) -- (1.35,-17.45) node[lab, right, fill=none] {interaction};
+  \draw[back] (5.5,-17.45) -- (6.7,-17.45) node[lab, right, fill=none] {redraw};
+  \draw[make] (10.6,-17.45) -- (11.8,-17.45) node[lab, right, fill=none] {creation};
+\end{tikzpicture}
+\end{document}
