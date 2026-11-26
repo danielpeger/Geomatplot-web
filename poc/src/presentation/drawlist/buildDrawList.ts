@@ -6,7 +6,6 @@ import type { DrawItem, DrawList, RGBA } from './types.ts';
 export interface DrawListInput {
   readonly elements: readonly ElementView[];
   readonly style: StyleLookup;
-  /** Element id to draw highlighted, or null when nothing is. */
   readonly highlight: number | null;
   readonly view: View;
   readonly pixelRatio: number;
@@ -18,6 +17,8 @@ const WHITE: RGBA = [1, 1, 1, 1];
 const GRID: RGBA = [0.9, 0.91, 0.93, 1];
 const AXIS: RGBA = [0.62, 0.64, 0.68, 1];
 const FALLBACK: StyleRecord = { color: [0.2, 0.2, 0.2, 1], width: 2, dash: null, size: 5, visible: true };
+
+const GRID_SPACING = 80;
 
 const HALO_ALPHA = 0.28;
 const HALO_LINE_EXTRA = 8;
@@ -99,7 +100,7 @@ function withAlpha([r, g, b, a]: RGBA, alpha: number): RGBA {
 
 function gridItems(view: View): DrawItem[] {
   if (view.width <= 0 || view.height <= 0) return [];
-  const step = niceStep(80 / view.pixelsPerUnit);
+  const step = niceStep(GRID_SPACING / view.pixelsPerUnit);
   const [x0, x1] = view.xlim;
   const [y0, y1] = view.ylim;
   const items: DrawItem[] = [];
