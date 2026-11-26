@@ -15,7 +15,7 @@ type Gesture =
 
 /**
  * Turns pointer events on one canvas into drags (sent to the geometry),
- * pan/zoom (written to the View) and hover/drag highlight (written to the
+ * pan/zoom (written to the View) and the highlighted element (written to the
  * interaction state). Shared by every renderer.
  */
 export class InteractionHandler {
@@ -70,8 +70,7 @@ export class InteractionHandler {
     if (hit && hit.draggable && hit.shape.kind === 'point') {
       const [x, y] = this.view.toPlot(px, py);
       this.gesture = { type: 'drag', pointerId: e.pointerId, point: hit, offsetX: hit.shape.x - x, offsetY: hit.shape.y - y };
-      this.state.setHovered(hit.id);
-      this.state.setDragged(hit.id);
+      this.state.setHighlight(hit.id);
       this.canvas.style.cursor = 'grabbing';
     } else {
       this.gesture = { type: 'pan', pointerId: e.pointerId, lastX: px, lastY: py };
@@ -91,8 +90,8 @@ export class InteractionHandler {
       g.lastY = py;
     } else if (g.type === 'idle') {
       const hit = this.pick(px, py);
-      this.state.setHovered(hit ? hit.id : null);
-      this.canvas.style.cursor = hit?.draggable ? 'grab' : hit ? 'pointer' : 'default';
+      this.state.setHighlight(hit?.draggable ? hit.id : null);
+      this.canvas.style.cursor = hit?.draggable ? 'grab' : 'default';
     }
   }
 
@@ -102,7 +101,6 @@ export class InteractionHandler {
     if (g.type === 'drag') {
       const [px, py] = this.local(e);
       this.dragTo(g, px, py, 'done');
-      this.state.setDragged(null);
     }
     this.gesture = { type: 'idle' };
     if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
@@ -110,7 +108,7 @@ export class InteractionHandler {
   }
 
   private onLeave(): void {
-    if (this.gesture.type === 'idle') this.state.setHovered(null);
+    if (this.gesture.type === 'idle') this.state.setHighlight(null);
   }
 
   private onWheel(e: WheelEvent): void {

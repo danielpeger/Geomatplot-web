@@ -60,7 +60,7 @@ export class PlotPresentation implements FrameTarget {
       buildDrawList({
         elements: this.geometry.elements(),
         style: this.style,
-        highlight: this.state,
+        highlight: this.state.highlight,
         view: this.view,
         pixelRatio: window.devicePixelRatio || 1,
       }),

@@ -6,7 +6,8 @@ import type { DrawItem, DrawList, RGBA } from './types.ts';
 export interface DrawListInput {
   readonly elements: readonly ElementView[];
   readonly style: StyleLookup;
-  readonly highlight: { readonly hovered: number | null; readonly dragged: number | null };
+  /** Element id to draw highlighted, or null when nothing is. */
+  readonly highlight: number | null;
   readonly view: View;
   readonly pixelRatio: number;
   readonly background?: RGBA;
@@ -49,7 +50,7 @@ export function buildDrawList(input: DrawListInput): DrawList {
     .sort((p, q) => rank(p.element) - rank(q.element) || p.element.id - q.element.id);
 
   for (const { element, style } of ordered) {
-    const highlighted = element.id === input.highlight.hovered || element.id === input.highlight.dragged;
+    const highlighted = element.id === input.highlight;
     const shape = element.shape;
     const halo = withAlpha(style.color, HALO_ALPHA);
 

@@ -1,27 +1,15 @@
-/** Per-plot hovered and dragged element ids. Written by the interaction handler, read by the draw list. */
+/** The element id currently highlighted, or null. Written by the interaction handler, read by the draw list. */
 export class InteractionState {
-  private hoveredId: number | null = null;
-  private draggedId: number | null = null;
+  private highlightId: number | null = null;
   private readonly listeners = new Set<() => void>();
 
-  get hovered(): number | null {
-    return this.hoveredId;
+  get highlight(): number | null {
+    return this.highlightId;
   }
 
-  get dragged(): number | null {
-    return this.draggedId;
-  }
-
-  setHovered(id: number | null): void {
-    console.log('setHovered', id);
-    if (id === this.hoveredId) return;
-    this.hoveredId = id;
-    this.emit();
-  }
-
-  setDragged(id: number | null): void {
-    if (id === this.draggedId) return;
-    this.draggedId = id;
+  setHighlight(id: number | null): void {
+    if (id === this.highlightId) return;
+    this.highlightId = id;
     this.emit();
   }
 

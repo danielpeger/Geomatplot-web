@@ -41,7 +41,7 @@ describe('draw list', () => {
   const list = buildDrawList({
     elements,
     style: (id) => styles.get(id),
-    highlight: { hovered: 1, dragged: null },
+    highlight: 1,
     view: view(),
     pixelRatio: 2,
     grid: false,
@@ -76,7 +76,7 @@ describe('draw list', () => {
     const withGrid = buildDrawList({
       elements,
       style: (id) => styles.get(id),
-      highlight: { hovered: null, dragged: null },
+      highlight: null,
       view: view(),
       pixelRatio: 1,
     });

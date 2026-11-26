@@ -77,15 +77,14 @@ describe('hit test', () => {
 });
 
 describe('interaction state', () => {
-  it('notifies only when the hovered or dragged element changes', () => {
+  it('notifies only when the highlighted element changes', () => {
     const state = new InteractionState();
     const listener = vi.fn();
     state.subscribe(listener);
-    state.setHovered(1);
-    state.setHovered(1);
-    state.setDragged(1);
-    state.setDragged(null);
-    expect(listener).toHaveBeenCalledTimes(3);
+    state.setHighlight(1);
+    state.setHighlight(1);
+    state.setHighlight(null);
+    expect(listener).toHaveBeenCalledTimes(2);
   });
 });
 
