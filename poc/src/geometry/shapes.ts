@@ -29,7 +29,7 @@ export type ShapeKind = Shape['kind'];
 
 export type DragPhase = 'moving' | 'done';
 
-/** Read-only view of one element: its identity, whether it is draggable, and its computed shape. */
+/** Read-only view of one element: its id, whether it is draggable, and its computed shape. */
 export interface ElementView {
   readonly id: number;
   readonly draggable: boolean;

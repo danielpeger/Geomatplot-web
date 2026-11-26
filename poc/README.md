@@ -62,7 +62,7 @@ Style is an optional last argument and always a plain object:
 [culori](https://culorijs.org/): names, hex, `rgb()`, `hsl()`, `hwb()`, `lab()`,
 `oklch()`, `color(display-p3 ...)` or `transparent`; colours outside sRGB are
 clamped, and an invalid colour throws. `dash` is `[on, off]` in pixels (or
-`true`), `size` is the point radius in pixels. The API is provisional.
+`true`), `size` is the point radius in pixels. The API is experimental.
 
 The ES module build imports culori as a dependency; the script build bundles it.
 

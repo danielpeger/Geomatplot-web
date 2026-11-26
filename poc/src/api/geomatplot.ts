@@ -9,7 +9,7 @@ import { resolveStyle, type ElementType, type Style } from './style.ts';
 
 /**
  * One plot (the MATLAB axes counterpart) on one canvas, with its own
- * dependency graph and View. The public API is provisional.
+ * dependency graph and View. The public API is experimental.
  */
 export class Geomatplot {
   private static rendererClass: RendererClass | null = null;
